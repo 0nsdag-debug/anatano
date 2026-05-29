@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>あなたの言語はどれ？ | 阪大外語 25言語診断</title>
+  <meta name="description" content="大阪大学外国語学部の25言語の中から、あなたの性格・興味・学習スタイルに最もマッチする言語を診断します。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HERO / LANDING ===== -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="floating-chars" id="floatingChars"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">✨ 25言語から診断！</div>
+      <h1 class="hero-title">
+        あなたの<span class="gradient-text">運命の言語</span>は<br />どれ？
+      </h1>
+      <p class="hero-subtitle">
+        25言語の中から、あなたの個性・価値観・ライフスタイルに<br />
+        ぴったりの言語をAIが診断します。
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">25</span>
+          <span class="stat-label">言語</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">12</span>
+          <span class="stat-label">質問</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">分</span>
+        </div>
+      </div>
+      <button class="btn-start" id="btnStart" onclick="startQuiz()">
+        <span>診断スタート</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p class="hero-note">無料・登録不要・所要時間 約3分</p>
+    </div>
+
+    <!-- language globe preview -->
+    <div class="lang-globe-wrap">
+      <div class="lang-globe" id="langGlobe"></div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ SECTION ===== -->
+  <section id="quizSection" class="quiz-section hidden">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <button class="btn-back" id="btnBack" onclick="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          戻る
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-label" id="progressLabel">1 / 12</span>
+        </div>
+      </div>
+
+      <div class="question-area" id="questionArea">
+        <!-- dynamically rendered -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULT SECTION ===== -->
+  <section id="resultSection" class="result-section hidden">
+    <div class="result-container">
+      <div class="result-header">
+        <div class="result-badge" id="resultBadge">🎉</div>
+        <h2 class="result-title">あなたにぴったりの言語は…</h2>
+        <div class="result-lang-card" id="resultLangCard">
+          <!-- dynamic -->
+        </div>
+      </div>
+
+      <div class="result-body" id="resultBody">
+        <!-- dynamic -->
+      </div>
+
+      <div class="result-cta">
+        <h3>他の結果も見てみる？</h3>
+        <div class="runner-up-list" id="runnerUpList"></div>
+        <button class="btn-retry" onclick="retryQuiz()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          もう一度診断する
+        </button>
+      </div>
+
+      <!-- Share -->
+      <div class="share-wrap">
+        <p>診断結果をシェアしよう！</p>
+        <div class="share-btns">
+          <button class="share-btn twitter" onclick="shareResult('twitter')" id="shareTwitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X (Twitter)
+          </button>
+          <button class="share-btn line" onclick="shareResult('line')" id="shareLine">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 10.072c0-4.446-4.483-8.072-10-8.072S2 5.626 2 10.072c0 3.99 3.557 7.33 8.355 7.962.326.07.768.213.88.49.101.252.066.647.032.9l-.143.854c-.043.252-.2 1.004.882.547 1.082-.457 5.84-3.44 7.97-5.892A7.15 7.15 0 0 0 22 10.072"/></svg>
+            LINE
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
